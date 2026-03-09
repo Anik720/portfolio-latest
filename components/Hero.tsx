@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const roles = [
   "Senior Full Stack Engineer",
@@ -261,14 +262,14 @@ export default function Hero() {
             justifyContent: "center",
             alignItems: "center",
             position: "relative",
-            height: "500px",
+            height: "600px", // Increased height for larger avatar
           }}
         >
-          {/* Orbit rings */}
+          {/* Orbit rings - scaled up to match larger avatar */}
           <div style={{
             position: "absolute",
-            width: "380px",
-            height: "380px",
+            width: "500px", // Increased from 380px
+            height: "500px", // Increased from 380px
             border: "1px dashed rgba(201, 168, 76, 0.15)",
             borderRadius: "50%",
             animation: "spin-slow 30s linear infinite",
@@ -279,15 +280,15 @@ export default function Hero() {
                 position: "absolute",
                 top: "50%",
                 left: "50%",
-                transform: `rotate(${i * 90}deg) translateX(190px) rotate(-${i * 90}deg)`,
+                transform: `rotate(${i * 90}deg) translateX(250px) rotate(-${i * 90}deg)`, // Increased translateX
               }}>
                 <div style={{
-                  padding: "6px 12px",
+                  padding: "8px 16px", // Slightly larger padding
                   background: "rgba(10, 22, 40, 0.9)",
                   border: "1px solid rgba(201, 168, 76, 0.3)",
                   borderRadius: "20px",
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: "0.65rem",
+                  fontSize: "0.75rem", // Slightly larger font
                   color: "var(--gold)",
                   transform: "translate(-50%, -50%)",
                   whiteSpace: "nowrap",
@@ -298,8 +299,8 @@ export default function Hero() {
 
           <div style={{
             position: "absolute",
-            width: "280px",
-            height: "280px",
+            width: "380px", // Increased from 280px
+            height: "380px", // Increased from 280px
             border: "1px dashed rgba(0, 212, 255, 0.1)",
             borderRadius: "50%",
             animation: "spin-slow 20s linear infinite reverse",
@@ -309,15 +310,15 @@ export default function Hero() {
                 position: "absolute",
                 top: "50%",
                 left: "50%",
-                transform: `rotate(${i * 90 + 45}deg) translateX(140px) rotate(-${i * 90 + 45}deg)`,
+                transform: `rotate(${i * 90 + 45}deg) translateX(190px) rotate(-${i * 90 + 45}deg)`, // Increased translateX
               }}>
                 <div style={{
-                  padding: "5px 10px",
+                  padding: "6px 12px",
                   background: "rgba(10, 22, 40, 0.9)",
                   border: "1px solid rgba(0, 212, 255, 0.2)",
                   borderRadius: "20px",
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: "0.6rem",
+                  fontSize: "0.7rem", // Slightly larger font
                   color: "var(--cyan)",
                   transform: "translate(-50%, -50%)",
                   whiteSpace: "nowrap",
@@ -326,13 +327,13 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Center Avatar */}
+          {/* Center Avatar - Larger size */}
           <div style={{ position: "relative", zIndex: 5 }}>
-            {/* Pulse rings */}
+            {/* Pulse rings - scaled up */}
             {[1, 2, 3].map(i => (
               <div key={i} style={{
                 position: "absolute",
-                inset: `-${i * 15}px`,
+                inset: `-${i * 20}px`, // Increased from 15px
                 border: `1px solid rgba(201, 168, 76, ${0.15 - i * 0.04})`,
                 borderRadius: "50%",
                 animation: `pulse-ring ${1.5 + i * 0.5}s ease-out infinite`,
@@ -340,14 +341,14 @@ export default function Hero() {
               }} />
             ))}
 
-            {/* Avatar frame */}
+            {/* Avatar frame with Next.js Image - Larger size */}
             <div style={{
-              width: "160px",
-              height: "160px",
+              width: "220px", // Increased from 160px
+              height: "220px", // Increased from 160px
               borderRadius: "50%",
               background: "linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%)",
-              padding: "3px",
-              boxShadow: "0 0 60px rgba(201, 168, 76, 0.3)",
+              padding: "4px", // Slightly increased padding
+              boxShadow: "0 0 80px rgba(201, 168, 76, 0.4)", // Enhanced shadow
             }}>
               <div style={{
                 width: "100%",
@@ -360,46 +361,40 @@ export default function Hero() {
                 overflow: "hidden",
                 position: "relative",
               }}>
-                {/* Placeholder avatar */}
-                <div style={{
-                  width: "100%",
-                  height: "100%",
-                  background: "linear-gradient(135deg, #0d1f3c 0%, #0a1628 100%)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}>
-                  <span style={{
-                    fontFamily: "'Cinzel', serif",
-                    fontSize: "3rem",
-                    fontWeight: "900",
-                    background: "linear-gradient(135deg, var(--gold-light), var(--gold))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}>GK</span>
-                </div>
-                {/* Replace with: <img src="/images/avatar.jpg" alt="Golam Kibria Anik" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> */}
+                <Image
+                  src="/anik-1.jpg"
+                  alt="Golam Kibria Anik"
+                  width={220}
+                  height={220}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                  priority
+                  className="avatar-image"
+                />
               </div>
             </div>
           </div>
 
-          {/* Floating badges */}
+          {/* Floating badges - repositioned for larger avatar */}
           <motion.div
             animate={{ y: [-5, 5, -5] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             style={{
               position: "absolute",
-              top: "10%",
-              right: "5%",
-              padding: "10px 16px",
+              top: "5%", // Adjusted position
+              right: "10%", // Adjusted position
+              padding: "12px 20px", // Larger padding
               background: "rgba(10, 22, 40, 0.9)",
               border: "1px solid rgba(201, 168, 76, 0.3)",
               borderRadius: "8px",
               backdropFilter: "blur(10px)",
             }}
           >
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.65rem", color: "var(--gold)", marginBottom: "2px" }}>LOCATION</div>
-            <div style={{ fontSize: "0.8rem", fontWeight: "600" }}>Dhaka, Bangladesh</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "var(--gold)", marginBottom: "4px" }}>LOCATION</div>
+            <div style={{ fontSize: "0.9rem", fontWeight: "600" }}>Dhaka, Bangladesh</div>
           </motion.div>
 
           <motion.div
@@ -407,18 +402,18 @@ export default function Hero() {
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             style={{
               position: "absolute",
-              bottom: "15%",
-              left: "0%",
-              padding: "10px 16px",
+              bottom: "10%", // Adjusted position
+              left: "5%", // Adjusted position
+              padding: "12px 20px", // Larger padding
               background: "rgba(10, 22, 40, 0.9)",
               border: "1px solid rgba(0, 212, 255, 0.2)",
               borderRadius: "8px",
               backdropFilter: "blur(10px)",
             }}
           >
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.65rem", color: "var(--cyan)", marginBottom: "2px" }}>STATUS</div>
-            <div style={{ fontSize: "0.8rem", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ width: "6px", height: "6px", background: "#22c55e", borderRadius: "50%", display: "inline-block", boxShadow: "0 0 8px #22c55e" }} />
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "var(--cyan)", marginBottom: "4px" }}>STATUS</div>
+            <div style={{ fontSize: "0.9rem", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ width: "8px", height: "8px", background: "#22c55e", borderRadius: "50%", display: "inline-block", boxShadow: "0 0 8px #22c55e" }} />
               Open to Work
             </div>
           </motion.div>
@@ -451,10 +446,38 @@ export default function Hero() {
         }} />
       </motion.div>
 
-      {/* CSS for spin */}
+      {/* CSS for animations */}
       <style>{`
-        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.4); opacity: 0; } }
+        @keyframes spin-slow { 
+          from { transform: rotate(0deg); } 
+          to { transform: rotate(360deg); } 
+        }
+        @keyframes pulse-ring { 
+          0% { transform: scale(1); opacity: 0.5; } 
+          100% { transform: scale(1.4); opacity: 0; } 
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+        .avatar-image {
+          transition: transform 0.3s ease;
+        }
+        .avatar-image:hover {
+          transform: scale(1.05);
+        }
+        .typing-cursor {
+          display: inline-block;
+          width: 2px;
+          height: 1em;
+          background: var(--gold);
+          margin-left: 4px;
+          animation: blink 1s infinite;
+        }
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
       `}</style>
     </section>
   );

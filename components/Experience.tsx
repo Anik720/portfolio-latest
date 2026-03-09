@@ -4,10 +4,10 @@ import { motion, useInView } from "framer-motion";
 
 const experiences = [
   {
-    title: "Senior Backend Engineer / AI Platform Developer",
+    title: "Senior Full Stack Engineer / AI Platform Developer",
     company: "Graaho Technologies",
     location: "Dhaka, Bangladesh",
-    period: "Feb 2026 – Present",
+    period: "Dec 2024 – Present",
     type: "Full-time",
     current: true,
     color: "var(--gold)",
@@ -25,9 +25,9 @@ const experiences = [
     title: "Software Developer",
     company: "Incepta Solutions",
     location: "Dhaka, Bangladesh",
-    period: "Sep 2024 – Present",
+    period: "Sep 2024 – Nov 2024",
     type: "Full-time",
-    current: true,
+    current: false,
     color: "#a78bfa",
     highlights: [
       "Developed PRNA administrative platform using Java, JSP, Servlet & SQL (−20% processing time)",

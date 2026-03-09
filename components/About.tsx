@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 
 const highlights = [
   { icon: "⚡", label: "Full Stack", desc: "End-to-end development from DB to UI" },
@@ -60,39 +61,19 @@ export default function About() {
               background: "var(--surface)",
               border: "1px solid rgba(201, 168, 76, 0.1)",
             }}>
-              {/* Placeholder image — replace src with real photo */}
-              <div style={{
-                width: "100%",
-                height: "100%",
-                background: "linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "1rem",
-              }}>
-                <div style={{
-                  width: "120px",
-                  height: "120px",
-                  borderRadius: "50%",
-                  background: "linear-gradient(135deg, var(--gold), var(--gold-dark))",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: "'Cinzel', serif",
-                  fontSize: "2.5rem",
-                  fontWeight: "900",
-                  color: "#020408",
-                }}>GK</div>
-                <span style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: "0.7rem",
-                  color: "var(--text-muted)",
-                  letterSpacing: "0.2em",
-                }}>PHOTO PLACEHOLDER</span>
-                {/* Replace this entire div with:
-                <img src="/images/developer.jpg" alt="Golam Kibria Anik" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> */}
-              </div>
+              {/* Image with Next.js */}
+              <Image
+                src="/anik-2.jpg"
+                alt="Golam Kibria Anik"
+                fill
+                style={{
+                  objectFit: "cover",
+                  objectPosition: "center",
+                }}
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="about-image"
+              />
 
               {/* Overlay gradient */}
               <div style={{
@@ -102,6 +83,8 @@ export default function About() {
                 right: 0,
                 height: "40%",
                 background: "linear-gradient(transparent, var(--surface))",
+                pointerEvents: "none",
+                zIndex: 1,
               }} />
 
               {/* Experience badge */}
@@ -115,6 +98,7 @@ export default function About() {
                 backdropFilter: "blur(10px)",
                 borderRadius: "4px",
                 border: "1px solid rgba(201, 168, 76, 0.2)",
+                zIndex: 2,
               }}>
                 <div style={{
                   fontFamily: "'Cinzel', serif",
@@ -259,6 +243,16 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      {/* Add custom styles for image hover effect */}
+      <style>{`
+        .about-image {
+          transition: transform 0.5s ease;
+        }
+        .about-image:hover {
+          transform: scale(1.05);
+        }
+      `}</style>
     </section>
   );
 }
