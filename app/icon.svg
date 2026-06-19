@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c97a"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="#020408"/>
+
+  <!-- Border -->
+  <rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="url(#gold)" stroke-width="0.8" opacity="0.7"/>
+
+  <!-- < bracket -->
+  <polyline points="10,9 5,16 10,23" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- > bracket -->
+  <polyline points="22,9 27,16 22,23" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- / slash -->
+  <line x1="20" y1="8" x2="12" y2="24" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+</svg>

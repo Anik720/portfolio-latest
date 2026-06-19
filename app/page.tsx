@@ -7,15 +7,16 @@ import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
+import Certifications from "@/components/Certifications";
 import Footer from "@/components/Footer";
 
-const ParticleField = dynamic(() => import("@/components/ParticleField"), { ssr: false });
+const ThreeBackground = dynamic(() => import("@/components/ThreeBackground"), { ssr: false });
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 
 export default function Home() {
   return (
-    <main style={{ position: "relative", background: "var(--bg)", minHeight: "100vh" }} className="noise grid-bg">
-      <ParticleField />
+    <main style={{ position: "relative", minHeight: "100vh" }}>
+      <ThreeBackground />
       <CustomCursor />
       <Navbar />
       <Hero />
@@ -23,6 +24,7 @@ export default function Home() {
       <Skills />
       <Experience />
       <Projects />
+      <Certifications />
       <Contact />
       <Footer />
     </main>

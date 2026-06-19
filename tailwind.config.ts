@@ -11,13 +11,21 @@ const config: Config = {
       fontFamily: {
         cinzel: ["'Cinzel'", "serif"],
         mono: ["'JetBrains Mono'", "monospace"],
-        sans: ["'DM Sans'", "sans-serif"],
+        sans: ["'Inter'", "sans-serif"],
       },
       colors: {
         gold: "#c9a84c",
         "gold-light": "#e8c97a",
         "gold-dark": "#8b6914",
+        cyan: "#00d4ff",
+        indigo: "#6366f1",
+        violet: "#8b5cf6",
         surface: "#0a1628",
+      },
+      animation: {
+        "spin-slow": "spin 30s linear infinite",
+        "float": "float 4s ease-in-out infinite",
+        "pulse-ring": "pulse-ring 2s ease-out infinite",
       },
     },
   },

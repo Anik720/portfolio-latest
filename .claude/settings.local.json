@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Asus/Desktop/coaching-kit-frontend/**)",
+      "Read(//c/Users/Asus/Desktop/**)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(node -e \"require\\(''react-icons/si''\\); console.log\\(''ok''\\)\")",
+      "Bash(npx tsc:*)",
+      "Bash(node -e \"const si = require\\(''react-icons/si''\\); const keys = Object.keys\\(si\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\(''amazon''\\)\\).join\\(''\\\\n''\\)\\); console.log\\(''---''\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\(''css''\\)\\).join\\(''\\\\n''\\)\\);\")",
+      "Bash(node -e \"const si = require\\(''react-icons/si''\\); const keys = Object.keys\\(si\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\(''aws''\\) || k.toLowerCase\\(\\).includes\\(''amazon''\\)\\).join\\(''\\\\n''\\)\\);\")",
+      "Bash(node -e \"const fa = require\\(''react-icons/fa''\\); const keys = Object.keys\\(fa\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\(''aws''\\) || k.toLowerCase\\(\\).includes\\(''amazon''\\)\\).join\\(''\\\\n''\\)\\);\")",
+      "Bash(node -e \"const si = require\\(''react-icons/si''\\); const toCheck = [''SiExpress'',''SiMulesoft'',''SiCoursera'',''SiUdemy'',''SiSalesforce'',''SiPrisma'',''SiApachekafka'',''SiSwagger'',''SiTwilio'',''SiStripe'',''SiPaypal'',''SiJenkins'',''SiNestjs'',''SiSequelize'']; toCheck.forEach\\(k => console.log\\(k, si[k] ? ''OK'' : ''MISSING''\\)\\);\")"
+    ]
+  }
+}
